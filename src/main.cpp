@@ -1,15 +1,12 @@
 // Temperature logger for the ESP32-2432S028 "Cheap Yellow Display".
 #include <Arduino.h>
 
-#define LGFX_ESP32_2432S028  // detects both the ILI9341 and the ST7789 version
-#include <LovyanGFX.hpp>
-#include <LGFX_AUTODETECT.hpp>
-
+#include "display.h"
 #include "logger.h"
 #include "ui.h"
 #include "web.h"
 
-static LGFX lcd;
+static Display lcd;
 static LGFX_Sprite band(&lcd);
 static UiState shown;
 static bool lcdOk = false;
@@ -48,17 +45,18 @@ struct Press {
 void setup() {
   Serial.begin(115200);
   pinMode(PIN_BOOT_BUTTON, INPUT_PULLUP);
-  lcdOk = lcd.init();
+  Serial.println("\nemonitor starting");
+  lcdOk = lcd.begin();
   if (lcdOk) {
     lcd.setRotation(1);
-    lcd.setBrightness(200);
     lcd.fillScreen(ui::BG);
     lcd.setTextColor(ui::INK);
     lcd.drawString("Starting...", 8, 8, &fonts::FreeSans9pt7b);
     band.setColorDepth(8);
     lcdOk = band.createSprite(ui::W, ui::MAX_BAND_H);
   }
-  Serial.printf("display: %s, panel %dx%d\n", lcdOk ? "ok" : "NOT FOUND", (int)lcd.width(), (int)lcd.height());
+  Serial.printf("display: %s, %s (id %08lx), %dx%d\n", lcdOk ? "ok" : "FAILED", lcd.name(),
+                (unsigned long)lcd.id(), (int)lcd.width(), (int)lcd.height());
   logger::begin();
   web::begin();
 }

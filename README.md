@@ -60,13 +60,14 @@ Only later readings change; stored ones are not altered.
 
 | What you see | Likely cause |
 |---|---|
+| Screen completely dark, no backlight | The firmware is not running. Flash `firmware.factory.bin` again, making sure the address is `0x0` (esptool-js suggests a different one) |
 | No sensor | V+, GND or OUT not connected |
 | No probe | Thermocouple unplugged or broken |
 | Temperature moves the wrong way | Thermocouple wires swapped |
 | Touch does nothing | Use the BOOT button, which also starts and stops logging, or the web page |
 
-The LCD type (ILI9341 or ST7789, which differ between CYD versions) is detected at startup. The
-result is printed on the serial port at 115200 baud.
+The LCD type (ILI9341 or ST7789, which differ between CYD versions) is worked out at startup. If the
+chip does not answer, ST7789 is used. The choice is printed on the serial port at 115200 baud.
 
 ## Development
 

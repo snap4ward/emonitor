@@ -18,7 +18,8 @@ int main() {
     settle(120.2); CHECK(r.status == Status::High);
     CHECK(f.add(3100, c).status == Status::Open && !f.steady());
     r = f.add(mv(20), c); CHECK(r.tenths == 200);  // old values were dropped
-    CHECK(f.add(142, c).status == Status::NoChip); }
+    CHECK(f.add(142, c).status == Status::NoChip);
+    CHECK(f.add(420, c).status == Status::NoChip); }  // seen on a real board with no sensor
   { Calibration c; CHECK(c.apply(50) == 50);
     CHECK(c.add(3, 0) && c.count == 1 && near(c.apply(53), 50));
     CHECK(c.add(5, 1) && c.count == 1 && near(c.apply(5), 1));      // near: replaces

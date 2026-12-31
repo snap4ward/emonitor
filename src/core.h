@@ -83,7 +83,7 @@ inline Status rangeStatus(int tenths) {
 }
 
 // Far outside anything the supported range can produce (1150 to 1850 mV).
-constexpr float NO_SENSOR_BELOW_MV = 300;  // no power, or OUT not connected
+constexpr float NO_SENSOR_BELOW_MV = 900;  // -70 C: no power, or OUT not connected (floats near 0.4 V)
 constexpr float OPEN_ABOVE_MV = 2600;      // the AD8495 output goes high without a probe
 
 // Averages the last few measurements to steady the reading.
