@@ -59,7 +59,8 @@ void startAp() {
   if (apOn) return;
   WiFi.setAutoReconnect(false);  // constant retries would drop setup clients
   WiFi.mode(WIFI_AP_STA);
-  WiFi.softAP(SETUP_AP_NAME, apPass.c_str());
+  bool ok = WiFi.softAP(SETUP_AP_NAME, apPass.c_str());
+  Serial.printf("setup network %s: %s\n", SETUP_AP_NAME, ok ? "on" : "FAILED");
   dns.start(53, "*", WiFi.softAPIP());
   apOn = true;
 }
